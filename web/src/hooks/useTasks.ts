@@ -43,3 +43,18 @@ export function useCreateTask() {
     },
   });
 }
+
+export function useDeleteTask() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (taskId: string) => tasksApi.deleteTask(taskId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["tasks"] });
+      toast.success("Task deleted successfully!");
+    },
+    onError: (error: any) => {
+      toast.error(error.response?.data?.error || "Failed to delete task");
+    },
+  });
+}

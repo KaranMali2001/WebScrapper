@@ -9,4 +9,5 @@ const router = express.Router();
 router.post('/', authenticate, validateRequest(createTaskSchema), taskController.createTask);
 router.get('/', authenticate, taskController.listTask);
 router.get('/:id', authenticate, taskController.getTask);
+router.delete('/:id', authenticate, taskController.deleteTask);
 export default router;

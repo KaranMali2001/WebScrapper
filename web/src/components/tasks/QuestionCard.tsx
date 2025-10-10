@@ -38,32 +38,32 @@ export function QuestionCard({ question, index }: QuestionCardProps) {
 
   return (
     <Card>
-      <CardHeader>
-        <div className="flex items-start justify-between">
-          <CardTitle className="text-base font-medium">Question {index + 1}</CardTitle>
-          <Badge variant={config.variant}>
+      <CardHeader className="pb-3">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+          <CardTitle className="text-sm sm:text-base font-medium">Question {index + 1}</CardTitle>
+          <Badge variant={config.variant} className="text-xs self-start">
             <StatusIcon className={`mr-1 h-3 w-3 ${question.status === "processing" ? "animate-spin" : ""}`} />
-            {config.label}
+            <span className="hidden xs:inline">{config.label}</span>
           </Badge>
         </div>
       </CardHeader>
-      <CardContent className="space-y-4">
+      <CardContent className="space-y-4 pt-0">
         <div>
-          <p className="text-sm font-medium text-muted-foreground mb-2">Question:</p>
-          <p className="text-sm">{question.question}</p>
+          <p className="text-xs sm:text-sm font-medium text-muted-foreground mb-2">Question:</p>
+          <p className="text-sm sm:text-base break-words">{question.question}</p>
         </div>
 
         {question.answer && (
           <div>
-            <p className="text-sm font-medium text-muted-foreground mb-2">Answer:</p>
-            <div className="text-sm bg-muted p-3 rounded-md whitespace-pre-wrap">{question.answer}</div>
+            <p className="text-xs sm:text-sm font-medium text-muted-foreground mb-2">Answer:</p>
+            <div className="text-sm sm:text-base bg-muted p-3 rounded-md whitespace-pre-wrap break-words overflow-x-auto">{question.answer}</div>
           </div>
         )}
 
         {question.errorMessage && (
           <div>
-            <p className="text-sm font-medium text-destructive mb-2">Error:</p>
-            <p className="text-sm text-destructive">{question.errorMessage}</p>
+            <p className="text-xs sm:text-sm font-medium text-destructive mb-2">Error:</p>
+            <p className="text-sm sm:text-base text-destructive break-words">{question.errorMessage}</p>
           </div>
         )}
       </CardContent>

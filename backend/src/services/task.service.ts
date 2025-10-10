@@ -66,4 +66,11 @@ export const taskService = {
   getTasksList: async (userId: string) => {
     return await questionRepository.getTasksWithQuestions(userId);
   },
+  deleteTask: async (taskId: string, userId: string) => {
+    const result = await taskRepository.deleteTask(taskId, userId);
+    if (result.length === 0) {
+      return null;
+    }
+    return result[0];
+  },
 };

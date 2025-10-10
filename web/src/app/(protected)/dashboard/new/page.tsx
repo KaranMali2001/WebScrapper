@@ -1,20 +1,14 @@
 "use client";
 
-import { useState } from "react";
-import { useCreateTask } from "@/hooks/useTasks";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { useCreateTask } from "@/hooks/useTasks";
 import { Loader2, Plus, X } from "lucide-react";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import Link from "next/link";
+import { useState } from "react";
 
 export default function NewTaskPage() {
   const [url, setUrl] = useState("");
@@ -46,26 +40,23 @@ export default function NewTaskPage() {
 
   return (
     <div className="max-w-3xl mx-auto">
-      <div className="mb-6">
-        <Link
-          href="/dashboard"
-          className="text-sm text-muted-foreground hover:text-primary"
-        >
+      <div className="mb-4 sm:mb-6">
+        <Link href="/dashboard" className="text-sm text-muted-foreground hover:text-primary">
           ← Back to Dashboard
         </Link>
       </div>
 
       <Card>
-        <CardHeader>
-          <CardTitle className="text-2xl">Create New Scraping Task</CardTitle>
-          <CardDescription>
-            Enter a website URL and questions you want answered about the content
-          </CardDescription>
+        <CardHeader className="px-4 sm:px-6">
+          <CardTitle className="text-xl sm:text-2xl">Create New Scraping Task</CardTitle>
+          <CardDescription className="text-sm sm:text-base">Enter a website URL and questions you want answered about the content</CardDescription>
         </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-6">
+        <CardContent className="px-4 sm:px-6">
+          <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
             <div className="space-y-2">
-              <Label htmlFor="url">Website URL</Label>
+              <Label htmlFor="url" className="text-sm sm:text-base">
+                Website URL
+              </Label>
               <Input
                 id="url"
                 type="url"
@@ -74,41 +65,31 @@ export default function NewTaskPage() {
                 onChange={(e) => setUrl(e.target.value)}
                 required
                 disabled={createTaskMutation.isPending}
+                className="text-sm sm:text-base"
               />
             </div>
 
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <Label>Questions</Label>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={addQuestion}
-                  disabled={createTaskMutation.isPending || questions.length >= 10}
-                >
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <Label className="text-sm sm:text-base">Questions</Label>
+                <Button type="button" variant="outline" size="sm" onClick={addQuestion} disabled={createTaskMutation.isPending || questions.length >= 10} className="self-start sm:self-auto">
                   <Plus className="h-4 w-4 mr-1" />
-                  Add Question
+                  <span className="text-sm">Add Question</span>
                 </Button>
               </div>
 
               {questions.map((question, index) => (
-                <div key={index} className="flex gap-2">
+                <div key={index} className="flex flex-col gap-2 sm:flex-row">
                   <Input
                     placeholder={`Question ${index + 1}`}
                     value={question}
                     onChange={(e) => updateQuestion(index, e.target.value)}
                     required
                     disabled={createTaskMutation.isPending}
+                    className="flex-1 text-sm sm:text-base"
                   />
                   {questions.length > 1 && (
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="icon"
-                      onClick={() => removeQuestion(index)}
-                      disabled={createTaskMutation.isPending}
-                    >
+                    <Button type="button" variant="outline" size="icon" onClick={() => removeQuestion(index)} disabled={createTaskMutation.isPending} className="self-end sm:self-auto flex-shrink-0">
                       <X className="h-4 w-4" />
                     </Button>
                   )}
@@ -117,18 +98,12 @@ export default function NewTaskPage() {
 
               {questions.length >= 10 && (
                 <Alert>
-                  <AlertDescription>
-                    Maximum 10 questions per task
-                  </AlertDescription>
+                  <AlertDescription className="text-sm">Maximum 10 questions per task</AlertDescription>
                 </Alert>
               )}
             </div>
 
-            <Button
-              type="submit"
-              className="w-full"
-              disabled={createTaskMutation.isPending}
-            >
+            <Button type="submit" className="w-full text-sm sm:text-base" disabled={createTaskMutation.isPending}>
               {createTaskMutation.isPending ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />

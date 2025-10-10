@@ -50,4 +50,27 @@ export const questionRepository = {
   createQuestion: async (question: string, taskId: string) => {
     return db.insert(questionsTable).values({ question, taskId }).returning();
   },
+  getQuestionById: async (questionId: string) => {
+    return await db.select().from(questionsTable).where(eq(questionsTable.id, questionId));
+  },
+  updateQuestion: async (questionId: string, status: string) => {
+    return await db
+      .update(questionsTable)
+      .set({
+        status,
+      })
+      .where(eq(questionsTable.id, questionId));
+  },
+  updateAns: async (questionId: string, answer: string, status: string) => {
+    return await db
+      .update(questionsTable)
+      .set({
+        answer,
+        status,
+      })
+      .where(eq(questionsTable.id, questionId));
+  },
+  getQuestionsByTaskId: async (taskId: string) => {
+    return await db.select().from(questionsTable).where(eq(questionsTable.taskId, taskId));
+  },
 };

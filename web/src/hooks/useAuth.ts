@@ -49,3 +49,26 @@ export function useLogout() {
     router.push("/login");
   };
 }
+
+export function useValidateAuth() {
+  const { token, user, setAuth, logout } = useAuthStore((state) => ({
+    token: state.token,
+    user: state.user,
+    setAuth: state.setAuth,
+    logout: state.logout,
+  }));
+
+  return useMutation({
+    mutationFn: () => authApi.profile(),
+    onSuccess: (data) => {
+      if (token && !user) {
+        // We have a token but no user data, update the store
+        setAuth(token, data.user);
+      }
+    },
+    onError: () => {
+      // Token is invalid, logout
+      logout();
+    },
+  });
+}

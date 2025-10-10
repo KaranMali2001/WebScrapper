@@ -39,4 +39,21 @@ export const taskController = {
       res.status(500).json({ error: 'Failed to list tasks' });
     }
   },
+  deleteTask: async (req: Request, res: Response) => {
+    try {
+      const taskId = req.params.id;
+
+      const result = await taskService.deleteTask(taskId, req.user.userId);
+
+      if (!result) {
+        res.status(404).json({ error: 'Task not found' });
+        return;
+      }
+
+      res.status(200).json({ message: 'Task deleted successfully' });
+    } catch (error) {
+      console.error('Delete task error:', error);
+      res.status(500).json({ error: 'Failed to delete task' });
+    }
+  },
 };

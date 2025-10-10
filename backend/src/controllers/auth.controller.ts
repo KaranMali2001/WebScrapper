@@ -30,4 +30,20 @@ export const authController = {
       res.status(500).json({ error: 'Failed to register user' });
     }
   },
+  profile: async (req: Request, res: Response) => {
+    try {
+      const user = req.user;
+
+      res.status(200).json({
+        user: {
+          id: user.userId,
+          username: user.username,
+          email: user.email,
+        },
+      });
+    } catch (error) {
+      console.error('Profile error:', error);
+      res.status(500).json({ error: 'Failed to get profile' });
+    }
+  },
 };

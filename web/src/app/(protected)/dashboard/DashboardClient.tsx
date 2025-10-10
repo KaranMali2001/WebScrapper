@@ -30,10 +30,10 @@ export function DashboardClient() {
 
   if (tasks.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[400px] text-center">
-        <FolderOpen className="h-16 w-16 text-muted-foreground mb-4" />
-        <h2 className="text-2xl font-semibold mb-2">No tasks yet</h2>
-        <p className="text-muted-foreground mb-4">Create your first web scraping task to get started</p>
+      <div className="flex flex-col items-center justify-center min-h-[300px] sm:min-h-[400px] text-center px-4">
+        <FolderOpen className="h-12 w-12 sm:h-16 sm:w-16 text-muted-foreground mb-4" />
+        <h2 className="text-xl sm:text-2xl font-semibold mb-2">No tasks yet</h2>
+        <p className="text-sm sm:text-base text-muted-foreground mb-4 max-w-md">Create your first web scraping task to get started</p>
       </div>
     );
   }
@@ -41,10 +41,10 @@ export function DashboardClient() {
   return (
     <div>
       <div className="mb-6">
-        <h2 className="text-3xl font-bold">Your Tasks</h2>
-        <p className="text-muted-foreground">Manage and view all your scraping tasks</p>
+        <h2 className="text-2xl sm:text-3xl font-bold">Your Tasks</h2>
+        <p className="text-sm sm:text-base text-muted-foreground">Manage and view all your scraping tasks</p>
       </div>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {tasks.map((task) => (
           <TaskCard key={task.task.id} task={task} />
         ))}

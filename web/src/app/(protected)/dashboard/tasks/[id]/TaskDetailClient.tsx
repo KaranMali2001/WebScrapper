@@ -1,20 +1,14 @@
 "use client";
 
-import Link from "next/link";
-import { useTask } from "@/hooks/useTasks";
 import { QuestionCard } from "@/components/tasks/QuestionCard";
-import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
 import { Spinner } from "@/components/ui/spinner";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { AlertCircle, Clock, CheckCircle, XCircle, Loader2, ExternalLink } from "lucide-react";
+import { useTask } from "@/hooks/useTasks";
+import { AlertCircle, CheckCircle, Clock, ExternalLink, Loader2, XCircle } from "lucide-react";
+import Link from "next/link";
 
 const statusConfig = {
   pending: {
@@ -58,9 +52,7 @@ export function TaskDetailClient({ id }: TaskDetailClientProps) {
     return (
       <Alert variant="destructive">
         <AlertCircle className="h-4 w-4" />
-        <AlertDescription>
-          Failed to load task details. Please try again later.
-        </AlertDescription>
+        <AlertDescription>Failed to load task details. Please try again later.</AlertDescription>
       </Alert>
     );
   }
@@ -68,82 +60,67 @@ export function TaskDetailClient({ id }: TaskDetailClientProps) {
   const { task, questions } = data;
   const config = statusConfig[task.status];
   const StatusIcon = config.icon;
-  const completedQuestions = questions.filter(
-    (q) => q.status === "completed"
-  ).length;
+  const completedQuestions = questions.filter((q) => q.status === "completed").length;
   const progress = (completedQuestions / questions.length) * 100;
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6">
+    <div className="max-w-4xl mx-auto space-y-4 sm:space-y-6">
       <div>
-        <Link
-          href="/dashboard"
-          className="text-sm text-muted-foreground hover:text-primary"
-        >
+        <Link href="/dashboard" className="text-sm text-muted-foreground hover:text-primary">
           ← Back to Dashboard
         </Link>
       </div>
 
       <Card>
-        <CardHeader>
-          <div className="flex items-start justify-between">
-            <div className="flex-1">
-              <CardTitle className="text-2xl flex items-center gap-2">
-                Task Details
-                <Badge variant={config.variant}>
-                  <StatusIcon
-                    className={`mr-1 h-3 w-3 ${task.status === "processing" ? "animate-spin" : ""}`}
-                  />
+        <CardHeader className="px-4 sm:px-6">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <div className="flex-1 min-w-0">
+              <CardTitle className="text-lg sm:text-2xl flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-2">
+                <span>Task Details</span>
+                <Badge variant={config.variant} className="text-xs self-start">
+                  <StatusIcon className={`mr-1 h-3 w-3 ${task.status === "processing" ? "animate-spin" : ""}`} />
                   {config.label}
                 </Badge>
               </CardTitle>
-              <CardDescription className="mt-2">
-                Created {new Date(task.createdAt).toLocaleString()}
-              </CardDescription>
+              <CardDescription className="mt-2 text-xs sm:text-sm">Created {new Date(task.createdAt).toLocaleString()}</CardDescription>
             </div>
           </div>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-4 px-4 sm:px-6">
           <div>
-            <p className="text-sm font-medium text-muted-foreground mb-1">
-              URL:
-            </p>
-            <a
-              href={task.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:underline flex items-center gap-1"
-            >
-              {task.url}
-              <ExternalLink className="h-3 w-3" />
+            <p className="text-xs sm:text-sm font-medium text-muted-foreground mb-1">URL:</p>
+            <a href={task.url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline flex items-start gap-1 break-all text-sm sm:text-base">
+              <span className="break-all">{task.url}</span>
+              <ExternalLink className="h-3 w-3 mt-0.5 flex-shrink-0" />
             </a>
           </div>
 
           <div>
-            <div className="flex justify-between text-sm mb-2">
+            <div className="flex flex-col gap-1 sm:flex-row sm:justify-between text-xs sm:text-sm mb-2">
               <span className="text-muted-foreground">
-                Progress: {completedQuestions}/{questions.length} questions
-                answered
+                Progress: {completedQuestions}/{questions.length} questions answered
               </span>
               <span className="font-medium">{Math.round(progress)}%</span>
             </div>
-            <Progress value={progress} />
+            <Progress value={progress} className="h-2" />
           </div>
 
           {task.errorMessage && (
             <Alert variant="destructive">
               <AlertCircle className="h-4 w-4" />
-              <AlertDescription>{task.errorMessage}</AlertDescription>
+              <AlertDescription className="text-sm break-words">{task.errorMessage}</AlertDescription>
             </Alert>
           )}
         </CardContent>
       </Card>
 
       <div className="space-y-4">
-        <h3 className="text-xl font-semibold">Questions & Answers</h3>
-        {questions.map((question, index) => (
-          <QuestionCard key={question.id} question={question} index={index} />
-        ))}
+        <h3 className="text-lg sm:text-xl font-semibold px-1">Questions & Answers</h3>
+        <div className="space-y-4">
+          {questions.map((question, index) => (
+            <QuestionCard key={question.id} question={question} index={index} />
+          ))}
+        </div>
       </div>
     </div>
   );

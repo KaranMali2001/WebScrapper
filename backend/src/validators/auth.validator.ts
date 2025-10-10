@@ -5,14 +5,8 @@ export const registerSchema = z.object({
     .string()
     .min(3, 'Username must be at least 3 characters')
     .max(255, 'Username must be less than 255 characters')
-    .regex(
-      /^[a-zA-Z0-9_]+$/,
-      'Username can only contain letters, numbers, and underscores',
-    ),
-  email: z
-    .string()
-    .email('Invalid email address')
-    .max(255, 'Email must be less than 255 characters'),
+    .regex(/^[a-zA-Z0-9_]+$/, 'Username can only contain letters, numbers, and underscores'),
+  email: z.string().email('Invalid email address').max(255, 'Email must be less than 255 characters'),
   password: z.string(),
 });
 

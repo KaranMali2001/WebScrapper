@@ -16,4 +16,9 @@ export const tasksApi = {
     const response = await axiosInstance.get<TaskWithQuestions>(`/tasks/${id}`);
     return response.data;
   },
+
+  deleteTask: async (id: string): Promise<{ message: string }> => {
+    const response = await axiosInstance.delete<{ message: string }>(`/tasks/${id}`);
+    return response.data;
+  },
 };
