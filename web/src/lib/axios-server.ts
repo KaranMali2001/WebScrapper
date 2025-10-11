@@ -1,7 +1,7 @@
-import axios from 'axios';
-import { cookies } from 'next/headers';
+import axios from "axios";
+import { cookies } from "next/headers";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 /**
  * Server-side axios instance for use in Server Components and Server Actions
@@ -12,11 +12,11 @@ export async function getServerAxiosInstance(token?: string) {
   const cookieStore = await cookies();
 
   // First try auth-token cookie (set by our custom storage)
-  let authToken = token || cookieStore.get('auth-token')?.value;
+  let authToken = token || cookieStore.get("auth-token")?.value;
 
   // Fallback to auth-storage cookie and parse it
   if (!authToken) {
-    const cookieToken = cookieStore.get('auth-storage')?.value;
+    const cookieToken = cookieStore.get("auth-storage")?.value;
     if (cookieToken) {
       try {
         const authData = JSON.parse(cookieToken);
@@ -30,7 +30,7 @@ export async function getServerAxiosInstance(token?: string) {
   return axios.create({
     baseURL: `${API_URL}/api/v1`,
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
       ...(authToken && { Authorization: `Bearer ${authToken}` }),
     },
   });
@@ -43,11 +43,11 @@ export async function getServerAuthToken(): Promise<string | undefined> {
   const cookieStore = await cookies();
 
   // First try auth-token cookie (set by our custom storage)
-  const directToken = cookieStore.get('auth-token')?.value;
+  const directToken = cookieStore.get("auth-token")?.value;
   if (directToken) return directToken;
 
   // Fallback to auth-storage cookie and parse it
-  const cookieToken = cookieStore.get('auth-storage')?.value;
+  const cookieToken = cookieStore.get("auth-storage")?.value;
   if (!cookieToken) return undefined;
 
   try {
