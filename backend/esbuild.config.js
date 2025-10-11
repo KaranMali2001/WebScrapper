@@ -34,7 +34,7 @@ const prodConfig = {
   },
   minify: true,
   sourcemap: true,
-  drop: ['console', 'debugger'],
+  drop: ['debugger'],
   splitting: true,
   format: 'esm',
   outExtension: { '.js': '.mjs' },

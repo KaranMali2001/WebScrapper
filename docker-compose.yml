@@ -1,0 +1,35 @@
+version: "3.8"
+
+services:
+  # Backend API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: webscape-backend
+    ports:
+      - "8000:8000"
+    networks:
+      - webscape-network
+    volumes:
+      - ./backend/.env:/app/.env:ro
+
+  # Frontend Web App
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    container_name: webscape-web
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - webscape-network
+
+networks:
+  webscape-network:
+    driver: bridge
